@@ -1,0 +1,31 @@
+{
+  "folders": [
+    {
+      "name": "Club Box",
+      "path": "."
+    },
+    {
+      "name": "Site (TGK_MyWave_Site)",
+      "path": "../../Site_MyWave"
+    },
+    {
+      "name": "Ruza (Club Ops)",
+      "path": "../Ruza"
+    },
+    {
+      "name": "TGK_MyWave (Telegram)",
+      "path": "../../TGK_MyWave"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true,
+      "**/node_modules": true,
+      "**/venv": true,
+      "**/.venv": true,
+      "**/myenv": true,
+      "**/telegram-bot-env": true
+    }
+  }
+}

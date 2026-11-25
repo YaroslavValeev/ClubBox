@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MyWave Club Box club.yaml",
+  "type": "object",
+  "required": [
+    "version",
+    "club",
+    "branding",
+    "location",
+    "boats",
+    "staff",
+    "pricing",
+    "schedules",
+    "telegram",
+    "legal",
+    "contacts",
+    "cancellation_rules"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "club": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "timezone",
+        "powered_by_mywave"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default_locale": {
+          "type": "string"
+        },
+        "powered_by_mywave": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "branding": {
+      "type": "object"
+    },
+    "location": {
+      "type": "object"
+    },
+    "boats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "active",
+          "slot_minutes",
+          "ride_minutes"
+        ]
+      }
+    },
+    "staff": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "full_name",
+          "active"
+        ]
+      }
+    },
+    "pricing": {
+      "type": "object"
+    },
+    "schedules": {
+      "type": "object"
+    },
+    "commercial_booking": {
+      "type": "object",
+      "description": "Optional external commercial adapter (disabled by default). Secrets in .env only.",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "provider": { "type": "string" },
+        "company_id": { "type": "string" },
+        "staff_map": { "type": "object" },
+        "service_map": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "telegram": {
+      "type": "object"
+    },
+    "legal": {
+      "type": "object"
+    },
+    "contacts": {
+      "type": "object"
+    },
+    "cancellation_rules": {
+      "type": "object"
+    },
+    "modules": {
+      "type": "object",
+      "description": "Enabled Site surface modules for this club (Club Box product scope)",
+      "properties": {
+        "booking_boat": { "type": "boolean" },
+        "shop": { "type": "boolean" },
+        "blog": { "type": "boolean" },
+        "reviews": { "type": "boolean" },
+        "contacts": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

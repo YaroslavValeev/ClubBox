@@ -1,0 +1,117 @@
+version: 1
+
+club:
+  id: club_b_demo
+  name: Club B Demo
+  timezone: Europe/Moscow
+  default_locale: ru
+  powered_by_mywave: true
+
+branding:
+  brand_name: Club B Demo
+  logo: ./branding/logo.svg
+  primary_color: "#35C0CD"
+  secondary_color: "#111111"
+  favicon: ./branding/favicon.png
+  social_preview: ./branding/social-preview.jpg
+
+location:
+  name: Demo Wake Location
+  address: "Указать адрес"
+  latitude: 0.0
+  longitude: 0.0
+  map_url: "https://example.com/map"
+  access_notes: "Инструкция по въезду и парковке"
+
+boats:
+  - id: boat_1
+    name: Main Boat
+    model: "Указать модель"
+    active: true
+    slot_minutes: 30
+    ride_minutes: 25
+
+staff:
+  - id: admin_1
+    role: admin
+    full_name: "Администратор"
+    phone: "+70000000000"
+    telegram_id: ""
+    active: true
+  - id: pilot_1
+    role: pilot
+    full_name: "Пилот"
+    phone: "+70000000001"
+    telegram_id: ""
+    active: true
+  - id: coach_1
+    role: coach
+    full_name: "Тренер"
+    phone: "+70000000002"
+    telegram_id: ""
+    active: true
+
+pricing:
+  currency: RUB
+  services:
+    - id: ride_30
+      name: "Сет 30 минут"
+      price: 0
+      active: true
+
+schedules:
+  season:
+    start: "2026-05-01"
+    end: "2026-09-30"
+  weekly:
+    monday: []
+    tuesday: ["10:00", "10:30"]
+    wednesday: ["10:00", "10:30"]
+    thursday: ["10:00", "10:30"]
+    friday: ["10:00", "10:30"]
+    saturday: ["10:00", "10:30"]
+    sunday: ["10:00", "10:30"]
+  overrides: []
+
+# Резерв: внешний commercial adapter (выключен по умолчанию). Секреты — только .env Site.
+commercial_booking:
+  enabled: false
+  provider: site_internal
+  company_id: ""
+  staff_map:
+    pilot_1: ""
+  service_map:
+    ride_30: ""
+
+telegram:
+  enabled: true
+  bot_username: ""
+  admin_chat_id: ""
+  public_contact: ""
+
+legal:
+  legal_name: ""
+  inn: ""
+  offer_url: ""
+  privacy_url: ""
+
+contacts:
+  phone: "+70000000000"
+  email: "club@example.com"
+  telegram: ""
+  website: ""
+  socials: []
+
+cancellation_rules:
+  cancellation_window_hours: 24
+  reschedule_window_hours: 24
+  no_show: "charge"
+  bad_weather: "reschedule"
+
+# Какие модули Site входят в Club Box для этого клуба (см. docs/CLUB_BOX_PRODUCT_SCOPE.md)
+modules:
+  booking_boat: true
+  shop: true
+  blog: true
+  reviews: true
+  contacts: true

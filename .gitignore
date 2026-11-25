@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+service_account*.json
+
+# Runtime
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+build/
+*.log
+
+# Local club instances / runtime config copies
+clubs/*/secrets/
+clubs/*/.env
+club.yaml
+!club.example.yaml
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.cursor/
+*.zip
+.pytest_cache/
