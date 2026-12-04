@@ -80,6 +80,9 @@ curl.exe -s -o NUL -w "%{http_code}`n" http://localhost:5000/contact
 | `/api/bookings` (POST) | 410 | legacy-эндпоинт закрыт в Club Box mode |
 
 Заметки:
+- `SERVER_NAME` (compose, по умолчанию `localhost:5000`) обязателен: при пустом значении
+  редиректы `/services` → `http:///services/` ломаются. Для реального клуба — его домен.
+  Открывать trial нужно по `http://localhost:5000` (по `127.0.0.1` страницы тоже отвечают).
 - `/book` и `/blog/` с хвостовым слэшем — не маршруты Site, 404 ожидаем.
   Реальный путь бронирования: `/booking/`, POST формы: `/booking/book`.
 - Предупреждение в логах `service_account.json not found` — штатно для локального

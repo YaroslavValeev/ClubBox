@@ -24,6 +24,9 @@ services:
       YCLIENTS_WRITE_ENABLED: "0"
       HERO_BOOKING_EXTERNAL_URL: ""
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:5000}
+      # Empty SERVER_NAME makes Flask redirect /services -> http:///services/ (empty host).
+      # Local trial: localhost:5000. Real club: its public host (e.g. club-b.example.ru).
+      SERVER_NAME: ${SERVER_NAME:-localhost:5000}
     ports:
       - "${SITE_PORT:-5000}:5000"
     volumes:
