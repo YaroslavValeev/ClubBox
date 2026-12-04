@@ -1,0 +1,15 @@
+# Optional override: mount the Google service account FILE for Site-internal boat booking.
+# Use ONLY when Owner provides credentials. Never commit the JSON.
+#
+#   $env:GOOGLE_SA_HOST_PATH = "C:/ClubBox/secrets/google_service_account.json"   # [PowerShell]
+#   docker compose -f docker-compose.yml -f docker-compose.google.yml up -d --force-recreate site
+#
+# Also set SPREADSHEET_ID and GOOGLE_CALENDAR_ID in .env.
+
+services:
+  site:
+    environment:
+      GOOGLE_SERVICE_ACCOUNT_FILE: /run/secrets/google_service_account.json
+      ENABLE_GOOGLE_SERVICES: "1"
+    volumes:
+      - ${GOOGLE_SA_HOST_PATH:?set GOOGLE_SA_HOST_PATH to the service account JSON}:/run/secrets/google_service_account.json:ro

@@ -91,6 +91,38 @@ curl.exe -s -o NUL -w "%{http_code}`n" http://localhost:5000/contact
 docker compose logs site --tail 50
 ```
 
+## 5a. Запись на катер: только внутренняя логика Site (канон)
+
+Внешний CRM в Club Box **выключен и не включается через `.env`**:
+- `docker-compose.yml` закрепляет `BOAT_PROVIDER=calendar`, внешний адаптер OFF, `HERO_BOOKING_EXTERNAL_URL` пусто;
+- Site в режиме `CLUB_BOX_MODE=1` игнорирует переменные внешнего адаптера
+  (тесты: `Site_MyWave/tests/unit/test_club_box_no_external_crm.py`, `tests/test_canon_internal_booking.py`).
+
+Своя запись (Calendar SoT + журнал в Google Sheets) требует **доступов Owner** — без них слоты катера отдают 503:
+
+| Что | Где |
+|---|---|
+| `SPREADSHEET_ID` | `.env` |
+| `GOOGLE_CALENDAR_ID` | `.env` |
+| JSON service account (файл, не в git) | `GOOGLE_SA_HOST_PATH` + `docker-compose.google.yml` |
+
+Запуск с доступами (**[PowerShell]**):
+
+```powershell
+$env:GOOGLE_SA_HOST_PATH = "C:/ClubBox/secrets/google_service_account.json"
+docker compose -f docker-compose.yml -f docker-compose.google.yml up -d --force-recreate site
+```
+
+Проверка слотов (дата в будущем, формат `YYYY-MM-DD`):
+
+```powershell
+curl.exe -s "http://localhost:5000/api/calendar/slots/2026-12-20?service=boat"
+```
+
+Статус на 04.12.2026: без Google-доступов `GET /api/calendar/slots/<date>?service=boat` → **503**
+(`spreadsheet=unset calendar=unset sa_file=missing`), внешний CRM не вызывается.
+Сквозная запись слот → журнал → календарь для Club B: **NOT VERIFIED** (нужны доступы Owner и пустая таблица Club B).
+
 ## 6. Остановить
 
 ```powershell

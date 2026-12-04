@@ -18,6 +18,11 @@ services:
       CLUB_SCHEMA_PATH: /etc/mywave/club.schema.json
       CLUB_CONFIG_VALIDATE: ${CLUB_CONFIG_VALIDATE:-1}
       CLUB_BOX_MODE: ${CLUB_BOX_MODE:-1}
+      # Canon: boat booking is Site-internal only. External CRM is OFF and cannot be flipped via .env.
+      BOAT_PROVIDER: calendar
+      YCLIENTS_ENABLED: "0"
+      YCLIENTS_WRITE_ENABLED: "0"
+      HERO_BOOKING_EXTERNAL_URL: ""
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:5000}
     ports:
       - "${SITE_PORT:-5000}:5000"
