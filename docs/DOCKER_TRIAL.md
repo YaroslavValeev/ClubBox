@@ -10,7 +10,7 @@
 - Docker Desktop запущен (`docker version` отвечает).
 - Рядом лежит репозиторий Site: `F:\Проекты MyWave\Site_MyWave` (по умолчанию).
 - `club.yaml` создан из `club.example.yaml` и лежит в корне Club Box (файл в `.gitignore`).
-- `.env` создан из `.env.example`, секреты заполнены (`SECRET_KEY`, `SESSION_SECRET`).
+- `.env` создан из `.env.example`, секреты заполнены (`SECRET_KEY` — минимум 16 символов; проще всего создать `.env` мастером: `python scripts/wizard.py`, см. `docs/INSTALL_WIZARD.md`).
   **Никогда не коммить `.env` и не печатать его содержимое.**
 
 ## 1. Preflight

@@ -7,7 +7,6 @@
     "club",
     "branding",
     "location",
-    "boats",
     "staff",
     "pricing",
     "schedules",
@@ -69,7 +68,8 @@
           "slot_minutes",
           "ride_minutes"
         ]
-      }
+      },
+      "description": "Required when modules.booking_boat is true (or modules absent); pool/cable-only clubs may omit."
     },
     "staff": {
       "type": "array",
@@ -94,11 +94,21 @@
       "type": "object",
       "description": "Optional external commercial adapter (disabled by default). Secrets in .env only.",
       "properties": {
-        "enabled": { "type": "boolean" },
-        "provider": { "type": "string" },
-        "company_id": { "type": "string" },
-        "staff_map": { "type": "object" },
-        "service_map": { "type": "object" }
+        "enabled": {
+          "type": "boolean"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "company_id": {
+          "type": "string"
+        },
+        "staff_map": {
+          "type": "object"
+        },
+        "service_map": {
+          "type": "object"
+        }
       },
       "additionalProperties": true
     },
@@ -118,11 +128,21 @@
       "type": "object",
       "description": "Enabled Site surface modules for this club (Club Box product scope)",
       "properties": {
-        "booking_boat": { "type": "boolean" },
-        "shop": { "type": "boolean" },
-        "blog": { "type": "boolean" },
-        "reviews": { "type": "boolean" },
-        "contacts": { "type": "boolean" }
+        "booking_boat": {
+          "type": "boolean"
+        },
+        "shop": {
+          "type": "boolean"
+        },
+        "blog": {
+          "type": "boolean"
+        },
+        "reviews": {
+          "type": "boolean"
+        },
+        "contacts": {
+          "type": "boolean"
+        }
       },
       "additionalProperties": false
     },
@@ -132,11 +152,140 @@
       "properties": {
         "hero_service": {
           "type": "string",
-          "enum": ["boat", "gym", ""]
+          "enum": [
+            "boat",
+            "gym",
+            ""
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "services_catalog": {
+      "type": "array",
+      "description": "Services selected in the install wizard (see docs/SERVICES_CONSTRUCTOR.md). Site runtime consumes only module booking_boat in v1.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "module",
+          "title",
+          "active"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "module": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "discipline": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "partial",
+              "planned"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "selection": {
+      "type": "object",
+      "description": "Wizard selection record (non-secret, for resume/audit).",
+      "properties": {
+        "wizard_version": {
+          "type": "integer"
+        },
+        "disciplines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "content_pipeline": {
+      "type": "object",
+      "description": "Content pipeline settings (non-secret). Tokens live only in .env. Runtime is planned in v1.",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "providers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "smmplanner",
+              "telegram",
+              "vk"
+            ]
+          }
         }
       },
       "additionalProperties": true
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "modules"
+        ],
+        "properties": {
+          "modules": {
+            "required": [
+              "booking_boat"
+            ],
+            "properties": {
+              "booking_boat": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "boats"
+        ]
+      }
+    },
+    {
+      "if": {
+        "not": {
+          "required": [
+            "modules"
+          ]
+        }
+      },
+      "then": {
+        "required": [
+          "boats"
+        ]
+      }
+    }
+  ]
 }
