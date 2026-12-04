@@ -210,17 +210,18 @@ P12  E2E smoke Club B                     [Club Box]
 
 ---
 
-## P10 — Location, pricing, schedules extraction (Site)
+## P10 — Location, pricing, schedules extraction (Site) ✅ (partial)
 
 | Field | Value |
 |---|---|
 | **Repository** | `Site_MyWave` |
-| **Files** | `app/config/venue.py`, `booking_grid.py`, `booking_schedule.py` |
+| **Files** | `app/config/club_config.py`, `app/__init__.py`, `app/config/booking_schedule.py` |
+| **Status** | **DONE partial** (2026-12-04) — venue name/label/map, active prices and weekly slots in template context, boat slot/ride minutes when `CLUB` is loaded. Grid hours `booking_grid.py` stay MyWave defaults until a club-specific grid is defined. |
 | **Зачем** | Venue/price/schedule from yaml |
-| **Expected behavior** | Booking page shows yaml location |
+| **Expected behavior** | Home/booking shell shows yaml `location.name` |
 | **Test** | `pytest tests/unit/test_venue_config.py` |
-| **PASS** | `location.name` rendered |
-| **Rollback** | Remove loader wiring |
+| **PASS** | `data-mw-venue-name="Demo Wake Location"` when example yaml is loaded; without yaml stays `MyWave Wake` |
+| **Rollback** | Remove overlay in `inject_booking_client_venues` |
 
 ---
 

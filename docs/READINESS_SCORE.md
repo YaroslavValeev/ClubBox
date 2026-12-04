@@ -10,12 +10,12 @@
 |------|------:|-------|
 | Architecture / docs | 8.5 | Canon, scope, audit, deploy commands |
 | Config contract | 8.0 | schema + validate + setup_check |
-| Site adapters | 7.5 | P2/P6/PWA + P8 partial branding |
+| Site adapters | 8.0 | P2/P6/PWA + P8 branding + P10 venue/slot overlay |
 | Packaging | 6.5 | compose + .env.example + smoke scripts |
 | Dual-writer closure | 4.0 | P2 done; P0/P3/P4 open |
 | Fresh Club B proof | 0.5 | acceptance doc only |
 | External pilot | 0 | — |
-| **Overall product** | **6.5** | Package usable; not Fresh Club B PASS |
+| **Overall product** | **7.0** | Package usable; venue overlay ready; Fresh Club B not run |
 
 ## Evidence this pass
 
@@ -27,9 +27,9 @@
 ## Remaining to 8.0
 
 1. Owner P0: export `/opt/mywave-bot`
-2. P10 venue/pricing/schedules from yaml
-3. Staging Fresh Club B run + evidence
-4. Logo path from `branding.logo` (not only CSS color)
+2. Staging Fresh Club B run + evidence (do not point `CLUB_CONFIG_PATH` at live MyWave)
+3. Logo file from `branding.logo`
+4. Booking grid hours still hardcoded in `booking_grid.py`
 
 ## Remaining to 10
 
