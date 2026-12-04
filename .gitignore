@@ -21,6 +21,9 @@ clubs/*/.env
 club.yaml
 !club.example.yaml
 
+# Docker build context exported from Site (generated)
+.build/
+
 # OS / editors
 .DS_Store
 Thumbs.db
