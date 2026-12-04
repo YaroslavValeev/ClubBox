@@ -125,6 +125,17 @@
         "contacts": { "type": "boolean" }
       },
       "additionalProperties": false
+    },
+    "booking": {
+      "type": "object",
+      "description": "Club Box booking UI overrides. hero_service forces hero CTA (boat|gym).",
+      "properties": {
+        "hero_service": {
+          "type": "string",
+          "enum": ["boat", "gym", ""]
+        }
+      },
+      "additionalProperties": true
     }
   },
   "additionalProperties": false

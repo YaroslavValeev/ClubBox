@@ -108,7 +108,12 @@ cancellation_rules:
   no_show: "charge"
   bad_weather: "reschedule"
 
+# Hero «Записаться»: всегда катер (не зал MyWave вне сезона). Пустое = сезонная логика Site.
+booking:
+  hero_service: boat
+
 # Какие модули Site входят в Club Box для этого клуба (см. docs/CLUB_BOX_PRODUCT_SCOPE.md)
+# v1: только катер. Конструктор дисциплин — docs/SERVICES_CONSTRUCTOR.md
 modules:
   booking_boat: true
   shop: true
