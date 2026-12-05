@@ -155,7 +155,8 @@ def groups_for(catalog: Catalog, selected: list[str]) -> list[str]:
 
 def modules_for(catalog: Catalog, selected: list[str], sections: dict[str, bool] | None = None) -> dict[str, bool]:
     groups = groups_for(catalog, selected)
-    mods = {"booking_boat": "boat" in groups}
+    # projects = MyWave showcases (Safari/Checklist/…); Club Box v1 всегда выключен
+    mods = {"booking_boat": "boat" in groups, "projects": False}
     for key in SITE_SECTIONS:
         mods[key] = bool((sections or {}).get(key, True))
     return mods

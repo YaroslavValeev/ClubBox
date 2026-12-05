@@ -120,3 +120,5 @@ modules:
   blog: true
   reviews: true
   contacts: true
+  # MyWave-проекты (Safari, Checklist, Challenge, Camp, SpotMap) на сайте клуба не показываем
+  projects: false

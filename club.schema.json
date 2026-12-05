@@ -142,6 +142,10 @@
         },
         "contacts": {
           "type": "boolean"
+        },
+        "projects": {
+          "type": "boolean",
+          "description": "MyWave showcase projects (Safari, Checklist, Challenge, Camp, SpotMap). Club Box v1: false."
         }
       },
       "additionalProperties": false

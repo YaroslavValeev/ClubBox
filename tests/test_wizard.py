@@ -79,6 +79,7 @@ def test_all_discipline_combinations_validate(catalog):
 def test_boat_selection_enables_boat_module(catalog):
     data = engine.build_club_data(catalog, _answers(["boat_wakesurf"], group_params={"boat": {"price_rub": 3000}}))
     assert data["modules"]["booking_boat"] is True
+    assert data["modules"]["projects"] is False
     assert data["boats"][0]["slot_minutes"] == 30
     assert data["booking"]["hero_service"] == "boat"
     assert data["pricing"]["services"][0]["price"] == 3000
