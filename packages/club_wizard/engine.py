@@ -155,11 +155,30 @@ def groups_for(catalog: Catalog, selected: list[str]) -> list[str]:
 
 def modules_for(catalog: Catalog, selected: list[str], sections: dict[str, bool] | None = None) -> dict[str, bool]:
     groups = groups_for(catalog, selected)
-    # projects = MyWave showcases (Safari/Checklist/…); Club Box v1 всегда выключен
-    mods = {"booking_boat": "boat" in groups, "projects": False}
+    # projects = MyWave showcases (Safari/Checklist/…); Club Box всегда выключен
+    mods = {
+        "booking_boat": "boat" in groups,
+        "booking_pool": "pool" in groups,
+        "projects": False,
+    }
     for key in SITE_SECTIONS:
         mods[key] = bool((sections or {}).get(key, True))
     return mods
+
+
+def rgufk_weekly_template() -> dict[str, list[str]]:
+    """Канон РГУФК сценарий B: 2 водных слота в будни + вс. 11–18 по часу."""
+    weekday = ["21:00", "22:00"]
+    sunday = ["11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"]
+    return {
+        "monday": list(weekday),
+        "tuesday": [],
+        "wednesday": list(weekday),
+        "thursday": [],
+        "friday": list(weekday),
+        "saturday": [],
+        "sunday": list(sunday),
+    }
 
 
 def unsupported_notes(catalog: Catalog, selected: list[str]) -> list[str]:
@@ -299,6 +318,16 @@ def build_club_data(catalog: Catalog, answers: dict[str, Any]) -> dict[str, Any]
         }]
         data["booking"] = {"hero_service": "boat"}
 
+    if "pool" in groups:
+        pp = params.get("pool", {})
+        data["pool"] = {
+            "venue_name": pp.get("venue_name") or "Бассейн РГУФК",
+            "group_size": int(pp.get("group_size", 4)),
+            "water_minutes": int(pp.get("water_minutes", 60)),
+        }
+        if "boat" not in groups:
+            data["booking"] = {"hero_service": "pool"}
+
     services_pricing = []
     services_catalog = []
     for sid in selected:
@@ -317,7 +346,10 @@ def build_club_data(catalog: Catalog, answers: dict[str, Any]) -> dict[str, Any]
     data["pricing"] = {"currency": "RUB", "services": services_pricing}
     data["services_catalog"] = services_catalog
 
-    data["schedules"] = {"weekly": schedule.get("weekly") or {name: [] for name in DAYS}, "overrides": []}
+    weekly = schedule.get("weekly")
+    if not weekly and "pool" in groups and "boat" not in groups:
+        weekly = rgufk_weekly_template()
+    data["schedules"] = {"weekly": weekly or {name: [] for name in DAYS}, "overrides": []}
     if schedule.get("season"):
         data["schedules"]["season"] = schedule["season"]
 

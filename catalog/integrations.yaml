@@ -72,8 +72,8 @@ integrations:
 
   - id: google_sheets
     title: "Google Таблица и Календарь (журнал и слоты записи)"
-    why: "Своя запись на катер хранит журнал в Таблице и слоты в Календаре. Без этого слоты вернут ошибку 503."
-    required_for: [boat]
+    why: "Своя запись (катер и/или бассейн) хранит журнал в Таблице. Катер также использует Календарь. Без таблицы слоты вернут ошибку 503."
+    required_for: [boat, pool]
     runtime: active
     docs_status: verified
     fields:
@@ -110,7 +110,7 @@ integrations:
   - id: telegram_admin
     title: "Telegram-бот администратора"
     why: "Администратор клуба получает уведомления и управляет записью из Telegram. Запись идёт через тот же шлюз, что и сайт."
-    required_for: [boat]
+    required_for: [boat, pool]
     optional: true
     runtime: active
     docs_status: verified

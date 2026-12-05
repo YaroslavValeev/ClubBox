@@ -116,6 +116,7 @@ booking:
 # v1: только катер. Конструктор дисциплин — docs/SERVICES_CONSTRUCTOR.md
 modules:
   booking_boat: true
+  booking_pool: false
   shop: true
   blog: true
   reviews: true

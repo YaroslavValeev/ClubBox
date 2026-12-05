@@ -179,8 +179,14 @@ def step_group_params(p: Prompter, catalog: engine.Catalog, groups: list[str]) -
     return result
 
 
-def step_schedule(p: Prompter, step_minutes: int) -> dict[str, Any]:
+def step_schedule(p: Prompter, step_minutes: int, *, pool_only: bool = False) -> dict[str, Any]:
     p.say("\nШАГ 4. Расписание записи")
+    if pool_only:
+        p.say("Для бассейна РГУФК можно взять канон: Пн/Ср/Пт 21:00 и 22:00 + вс. 11:00–17:00.")
+        if ask_yes(p, "Подставить расписание РГУФК (сценарий B: 2 группы за вечер)?", default=True):
+            weekly = engine.rgufk_weekly_template()
+            p.say("  ✓ Канон РГУФК подставлен. Правки — позже в club.yaml (см. docs/POOL_RGUFK_BOOKING.md).")
+            return {"weekly": weekly}
     p.say("Мастер сам нарежет слоты. Тонкую настройку можно сделать позже в club.yaml.")
     while True:
         days_text = ask_text(p, "Рабочие дни", default="все", help_text="Примеры ввода: все, пн-пт, ср,сб,вс.", example="пн-пт")
@@ -312,12 +318,15 @@ def run_interactive(catalog: engine.Catalog, p: Prompter) -> tuple[dict[str, Any
     groups = engine.groups_for(catalog, selected)
     basics = step_basics(p)
     group_params = step_group_params(p, catalog, groups)
-    step = next((int(group_params[g]["slot_minutes"]) for g in groups if "slot_minutes" in group_params[g]), 60)
+    step = next(
+        (int(group_params[g]["water_minutes"]) for g in groups if "water_minutes" in group_params.get(g, {})),
+        next((int(group_params[g]["slot_minutes"]) for g in groups if "slot_minutes" in group_params.get(g, {})), 60),
+    )
     answers: dict[str, Any] = {
         "disciplines": selected,
         **basics,
         "group_params": group_params,
-        "schedule": step_schedule(p, step),
+        "schedule": step_schedule(p, step, pool_only=(groups == ["pool"])),
         "contacts": step_contacts(p),
         "site_sections": step_sections(p),
         "content_providers": step_content(p),

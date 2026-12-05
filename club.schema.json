@@ -131,6 +131,10 @@
         "booking_boat": {
           "type": "boolean"
         },
+        "booking_pool": {
+          "type": "boolean",
+          "description": "Pool/winch group booking (Club Box 2 / RGUFK)"
+        },
         "shop": {
           "type": "boolean"
         },
@@ -152,13 +156,14 @@
     },
     "booking": {
       "type": "object",
-      "description": "Club Box booking UI overrides. hero_service forces hero CTA (boat|gym).",
+      "description": "Club Box booking UI overrides. hero_service forces hero CTA (boat|gym|pool).",
       "properties": {
         "hero_service": {
           "type": "string",
           "enum": [
             "boat",
             "gym",
+            "pool",
             ""
           ]
         }
@@ -246,6 +251,24 @@
               "vk"
             ]
           }
+        }
+      },
+      "additionalProperties": true
+    },
+    "pool": {
+      "type": "object",
+      "description": "Pool venue settings for booking_pool",
+      "properties": {
+        "venue_name": {
+          "type": "string"
+        },
+        "group_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "water_minutes": {
+          "type": "integer",
+          "minimum": 10
         }
       },
       "additionalProperties": true

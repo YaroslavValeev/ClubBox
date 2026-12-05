@@ -86,18 +86,30 @@ def test_boat_selection_enables_boat_module(catalog):
     assert data["commercial_booking"]["enabled"] is False
 
 
-def test_pool_only_has_no_boat_module_and_no_boats(catalog):
-    data = engine.build_club_data(catalog, _answers(["pool_wakeboard", "pool_wakesurf"]))
+def test_pool_only_has_pool_module_and_rgufk_defaults(catalog):
+    data = engine.build_club_data(
+        catalog,
+        _answers(
+            ["pool_wakeboard_figure"],
+            group_params={"pool": {"venue_name": "Бассейн РГУФК", "group_size": 4, "water_minutes": 60, "price_rub": 5500}},
+            schedule={},
+        ),
+    )
     assert data["modules"]["booking_boat"] is False
+    assert data["modules"]["booking_pool"] is True
     assert "boats" not in data
-    assert "booking" not in data
+    assert data["booking"]["hero_service"] == "pool"
+    assert data["pool"]["group_size"] == 4
+    assert data["schedules"]["weekly"]["monday"] == ["21:00", "22:00"]
+    assert data["schedules"]["weekly"]["sunday"][0] == "11:00"
     assert {s["module"] for s in data["services_catalog"]} == {"booking_pool"}
 
 
 def test_mixed_selection_groups_and_modules(catalog):
-    data = engine.build_club_data(catalog, _answers(["boat_wakeboard", "cable_wakeboard", "pool_wakeboard"]))
+    data = engine.build_club_data(catalog, _answers(["boat_wakeboard", "cable_wakeboard", "pool_wakeboard_figure"]))
     assert data["selection"]["groups"] == ["boat", "cable", "pool"]
     assert data["modules"]["booking_boat"] is True
+    assert data["modules"]["booking_pool"] is True
 
 
 def test_empty_selection_rejected(catalog):
@@ -111,10 +123,15 @@ def test_schema_requires_boats_when_boat_module_on(catalog):
     assert validate_club_data(data, default_schema_path())
 
 
+def test_kneeboard_removed_from_catalog(catalog):
+    assert all(d["id"] != "boat_kneeboard" for d in catalog.disciplines)
+
+
 def test_unsupported_notes_are_honest(catalog):
-    notes = engine.unsupported_notes(catalog, ["boat_wakesurf", "pool_wakeboard", "boat_waterski"])
+    notes = engine.unsupported_notes(catalog, ["boat_wakesurf", "pool_wakeboard_figure", "boat_waterski"])
+    # pool is partial (not planned-only), waterski is partial → notes for both partial
     assert len(notes) == 2
-    assert any("не поддерживается" in n for n in notes)
+    assert any("pool" in n.lower() or "бассейн" in n.lower() or "состав" in n.lower() or "слоты" in n.lower() or "частич" in n.lower() for n in notes)
 
 
 # ---- интеграции по выбору ----
@@ -122,10 +139,10 @@ def test_unsupported_notes_are_honest(catalog):
 def test_integrations_follow_selection(catalog):
     boat = {i["id"] for i in engine.integrations_for(catalog, ["boat_wakesurf"])}
     assert boat == {"core", "google_sheets", "telegram_admin"}
-    pool = {i["id"] for i in engine.integrations_for(catalog, ["pool_wakeboard"])}
-    assert pool == {"core"}
-    with_content = {i["id"] for i in engine.integrations_for(catalog, ["pool_wakeboard"], ["smmplanner", "vk"])}
-    assert with_content == {"core", "content_smmplanner", "content_vk"}
+    pool = {i["id"] for i in engine.integrations_for(catalog, ["pool_wakeboard_figure"])}
+    assert pool == {"core", "google_sheets", "telegram_admin"}
+    with_content = {i["id"] for i in engine.integrations_for(catalog, ["pool_wakeboard_figure"], ["smmplanner", "vk"])}
+    assert with_content == {"core", "google_sheets", "telegram_admin", "content_smmplanner", "content_vk"}
 
 
 # ---- выбор и поиск ----
@@ -143,7 +160,8 @@ def test_parse_choice():
 
 def test_search_disciplines(catalog):
     hits = {d["id"] for d in engine.search_disciplines(catalog, "лебёдка")}
-    assert hits == {"pool_figure_waterski", "pool_wakeboard", "pool_wakesurf"}
+    assert hits == {"pool_wakeboard_figure"}
+    assert "boat_kneeboard" not in {d["id"] for d in catalog.disciplines}
     assert len(engine.search_disciplines(catalog, "")) == len(catalog.disciplines)
     assert engine.search_disciplines(catalog, "zzzz") == []
 
@@ -260,9 +278,9 @@ def test_dialog_reprompts_on_invalid_value(catalog):
 
 
 def test_dialog_search_and_toggle(catalog):
-    p = flow.ScriptedPrompter(["/лебёдка", "1,2", "1", ""])  # поиск, отметить 2, снять первую, готово
+    p = flow.ScriptedPrompter(["/лебёдка", "1", ""])  # поиск → один состав → отметить → готово
     selected = flow.step_disciplines(p, catalog)
-    assert selected == ["pool_wakeboard"]
+    assert selected == ["pool_wakeboard_figure"]
 
 
 def test_dialog_content_providers_add_secret_blocks(catalog):
@@ -286,7 +304,7 @@ def test_build_and_write_refuses_overwrite(catalog, tmp_path):
 
 
 def test_noninteractive_mode_uses_env_and_generates(catalog, tmp_path, monkeypatch):
-    answers = _answers(["pool_wakeboard"])
+    answers = _answers(["pool_wakeboard_figure"])
     answers["schedule"] = {"weekly": engine.build_weekly([0], "21:00", "23:00", 60)}
     ans_file = tmp_path / "answers.yaml"
     ans_file.write_text(yaml.safe_dump(answers, allow_unicode=True), encoding="utf-8")
